@@ -39,11 +39,11 @@ struct LogEntry {
 
 const LOG: &[LogEntry] = &[
     LogEntry {
-        date: "02 Dec 2026",
+        date: "03 Dec 2026",
         kind: LogKind::OpenSource,
         title: "Backported the no_std Serde fix",
         context: "Bitcoin Dev Kit · Merged",
-        description: "Backported the feature configuration to BDK’s 0.23.x branch so Serde does not implicitly enable the standard library in no_std builds.",
+        description: "Backported the Serde feature fix to BDK’s 0.23.x branch, preserving no_std support for the chain and core crates.",
         links: &[(
             "BDK #2466",
             "https://github.com/bitcoindevkit/bdk/pull/2466",
@@ -76,7 +76,18 @@ const LOG: &[LogEntry] = &[
         kind: LogKind::Experience,
         title: "Developer Fellow",
         context: "Bitshala Fellowship · Bitcoin Dev Kit",
-        description: "Work on Rust dependency compatibility, no_std builds, and HTTP client observability. Proposed opt-in structured Esplora logging with tests for retries and sensitive-data omission.",
+        description: "Selected for a funded open-source fellowship. Investigate Rust dependency compatibility, API stability, and no_std and WebAssembly builds. Coordinate fixes and backports across BDK crates.",
+        links: &[(
+            "BDK fellowship work · Backport #2466",
+            "https://github.com/bitcoindevkit/bdk/pull/2466",
+        )],
+    },
+    LogEntry {
+        date: "05 Sep 2026",
+        kind: LogKind::OpenSource,
+        title: "Opt-in structured HTTP logging",
+        context: "rust-esplora-client · Open proposal",
+        description: "Proposed structured logs for HTTP requests and retries, with tests for retry behavior and for keeping headers and message bodies out of logs.",
         links: &[(
             "Logging proposal #253",
             "https://github.com/bitcoindevkit/rust-esplora-client/pull/253",
@@ -91,19 +102,41 @@ const LOG: &[LogEntry] = &[
         links: &[("Read the article", SUMMER_OF_BITCOIN_ARTICLE)],
     },
     LogEntry {
-        date: "Aug 2026",
+        date: "20 Aug 2026",
         kind: LogKind::OpenSource,
         title: "Async Esplora request pipelining",
         context: "rust-esplora-client · Merged",
-        description: "Enabled pipelining for asynchronous GET requests. Also proposed a dedicated mempool.space client and shared types.",
+        description: "Enabled pipelining for asynchronous GET requests in the Esplora client.",
+        links: &[(
+            "Pipelining #245",
+            "https://github.com/bitcoindevkit/rust-esplora-client/pull/245",
+        )],
+    },
+    LogEntry {
+        date: "10 Aug 2026",
+        kind: LogKind::OpenSource,
+        title: "Separate mempool.space client",
+        context: "rust-esplora-client · Open proposal",
+        description: "Proposed a dedicated Rust client for mempool.space and shared response types in the Esplora workspace.",
+        links: &[(
+            "Mempool client proposal #238",
+            "https://github.com/bitcoindevkit/rust-esplora-client/pull/238",
+        )],
+    },
+    LogEntry {
+        date: "Jul – Aug 2026",
+        kind: LogKind::OpenSource,
+        title: "Signed-commit checks and stale-issue triage",
+        context: "bdk_wallet · Merged",
+        description: "Added a signed-commit check to the integration workflow and automated stale-issue triage.",
         links: &[
             (
-                "Pipelining #245",
-                "https://github.com/bitcoindevkit/rust-esplora-client/pull/245",
+                "Signed-commit check #496",
+                "https://github.com/bitcoindevkit/bdk_wallet/pull/496",
             ),
             (
-                "Mempool client proposal #238",
-                "https://github.com/bitcoindevkit/rust-esplora-client/pull/238",
+                "Stale-issue triage #497",
+                "https://github.com/bitcoindevkit/bdk_wallet/pull/497",
             ),
         ],
     },
@@ -112,17 +145,19 @@ const LOG: &[LogEntry] = &[
         kind: LogKind::Experience,
         title: "Developer Mentee",
         context: "Summer of Bitcoin · Bitcoin Dev Kit",
-        description: "Worked with mentor Steve Myers on wallet persistence across releases, dependency testing, and repository automation.",
-        links: &[
-            (
-                "rust-miniscript fix #987",
-                "https://github.com/rust-bitcoin/rust-miniscript/pull/987",
-            ),
-            (
-                "Signed-commit CI #496",
-                "https://github.com/bitcoindevkit/bdk_wallet/pull/496",
-            ),
-        ],
+        description: "Worked with mentor Steve Myers on wallet database compatibility across releases, dependency and MSRV testing with cargo-rbmt, HTTP client changes, and repository automation.",
+        links: &[("My Summer with BDK", SUMMER_OF_BITCOIN_ARTICLE)],
+    },
+    LogEntry {
+        date: "14 Jun 2026",
+        kind: LogKind::OpenSource,
+        title: "Fixed Serde features for no_std builds",
+        context: "rust-miniscript · Merged",
+        description: "Traced a cross-crate no_std build failure to Serde feature configuration and fixed it upstream in rust-miniscript.",
+        links: &[(
+            "rust-miniscript fix #987",
+            "https://github.com/rust-bitcoin/rust-miniscript/pull/987",
+        )],
     },
     LogEntry {
         date: "2026",
@@ -155,6 +190,14 @@ const LOG: &[LogEntry] = &[
         )],
     },
     LogEntry {
+        date: "Oct 2025",
+        kind: LogKind::Milestone,
+        title: "Oracle Cloud Infrastructure AI Foundations Associate",
+        context: "Oracle · Certification",
+        description: "Earned the OCI 2025 AI Foundations Associate certification, valid through October 2027.",
+        links: &[],
+    },
+    LogEntry {
         date: "2025",
         kind: LogKind::Experience,
         title: "Frosh Coordinator",
@@ -167,10 +210,21 @@ const LOG: &[LogEntry] = &[
         kind: LogKind::Experience,
         title: "Research Intern",
         context: "Experiential Learning Centre · Thapar Institute",
-        description: "Built a three-model ensemble to detect signs of ransomware activity in Windows event logs and an encrypted off-host archive using IPFS and on-chain integrity proofs.",
+        description: "Built a three-model ensemble that analyzed Windows event logs and triggered containment. Archived encrypted logs off-host on IPFS and explored Substrate and Ethereum for independent integrity proofs.",
         links: &[(
             "Encrypted Log Storage",
             "https://github.com/EliteCoder18/EncryptedLogStorage",
+        )],
+    },
+    LogEntry {
+        date: "2025",
+        kind: LogKind::Milestone,
+        title: "ProofNest won Surreal BlockseBlock",
+        context: "First prize · $500",
+        description: "Built a platform for registering digital content and verifying its authenticity on-chain.",
+        links: &[(
+            "ProofNest repository",
+            "https://github.com/EliteCoder18/Proofnest",
         )],
     },
     LogEntry {
@@ -208,7 +262,7 @@ pub fn Experience() -> impl IntoView {
                     <p class="eyebrow">"Activity"</p>
                     <h2 id="experience-title" class="section-title">"Execution log"</h2>
                 </div>
-                <p class="section-copy">"Upstream contributions, research, and milestones along the way."</p>
+                <p class="section-copy">"Open-source contributions, fellowships, research, and milestones."</p>
             </header>
             <div class="section-controls">
                 <div class="filter-bar" role="group" aria-label="Filter execution log">
@@ -220,7 +274,16 @@ pub fn Experience() -> impl IntoView {
                         </button>
                     }).collect_view()}
                 </div>
-                <p class="result-count" role="status">{move || format!("{} of {} entries", visible().count(), LOG.len())}</p>
+                <p class="result-count" role="status">{move || {
+                    let count = visible().count();
+                    if selected.get().is_none() && count < LOG.len() {
+                        format!("Showing {count} of {} entries", LOG.len())
+                    } else if count == 1 {
+                        "1 entry".into()
+                    } else {
+                        format!("{count} entries")
+                    }
+                }}</p>
             </div>
             <ol id="execution-entries" class="execution-entries">
                 <For each=visible key=|entry| entry.title children=|entry| view! { <ExecutionEntry entry /> } />
@@ -230,7 +293,7 @@ pub fn Experience() -> impl IntoView {
                     aria-controls="execution-entries"
                     aria-expanded=move || if expanded.get() { "true" } else { "false" }
                     on:click=move |_| set_expanded.update(|expanded| *expanded = !*expanded)>
-                    {move || if expanded.get() { "Show recent entries" } else { "Show earlier entries" }}
+                    {move || if expanded.get() { "Show recent entries" } else { "Show all entries" }}
                 </button>
             </Show>
         </section>
