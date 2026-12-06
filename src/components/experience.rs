@@ -1,3 +1,5 @@
+use leptos::html::{Div, Span};
+use leptos::leptos_dom::helpers::window_event_listener;
 use leptos::prelude::*;
 
 struct Role {
@@ -50,6 +52,57 @@ const ROLES: &[Role] = &[
 
 #[component]
 pub fn Experience() -> impl IntoView {
+    let timeline = NodeRef::<Div>::new();
+    let dots: [NodeRef<Span>; ROLES.len()] = std::array::from_fn(|_| NodeRef::new());
+    let (progress, set_progress) = signal(0.0);
+    let (lit_dots, set_lit_dots) = signal(0);
+
+    let update_timeline = move || {
+        let Some(timeline) = timeline.get_untracked() else {
+            return;
+        };
+        let Some(viewport_height) = window()
+            .inner_height()
+            .ok()
+            .and_then(|height| height.as_f64())
+        else {
+            return;
+        };
+        let bounds = timeline.get_bounding_client_rect();
+        if bounds.height() <= 0.0 {
+            return;
+        }
+
+        let reveal_at = viewport_height * 0.65;
+        let next_progress = ((reveal_at - bounds.top()) / bounds.height()).clamp(0.0, 1.0);
+        let next_lit_dots = match next_progress {
+            0.0 => 0,
+            1.0 => dots.len(),
+            _ => dots
+                .iter()
+                .filter_map(|dot| dot.get_untracked())
+                .take_while(|dot| {
+                    let marker = dot.get_bounding_client_rect();
+                    marker.top() + marker.height() / 2.0 <= reveal_at
+                })
+                .count(),
+        };
+        if next_progress != progress.get_untracked() {
+            set_progress.set(next_progress);
+        }
+        if next_lit_dots != lit_dots.get_untracked() {
+            set_lit_dots.set(next_lit_dots);
+        }
+    };
+
+    Effect::new(move |_| update_timeline());
+    let scroll_listener = window_event_listener(leptos::ev::scroll, move |_| update_timeline());
+    let resize_listener = window_event_listener(leptos::ev::resize, move |_| update_timeline());
+    on_cleanup(move || {
+        scroll_listener.remove();
+        resize_listener.remove();
+    });
+
     view! {
         <section id="experience" class="max-w-4xl mx-auto px-6 py-24">
             <div class="flex items-center gap-4 mb-16">
@@ -58,11 +111,15 @@ pub fn Experience() -> impl IntoView {
                 <div class="h-px bg-zinc-800 flex-1"></div>
             </div>
 
-            <div class="relative border-l border-zinc-800 ml-3 md:ml-6 space-y-12">
-                {ROLES.iter().map(|entry| view! {
+            <div node_ref=timeline class="relative flex flex-col gap-12 border-l border-zinc-800 ml-3 md:ml-6">
+                <span
+                    class="execution-rail-fill"
+                    aria-hidden="true"
+                    style=move || format!("--timeline-progress: {}", progress.get())
+                ></span>
+                {ROLES.iter().enumerate().map(|(index, entry)| view! {
                     <div class="relative pl-8 md:pl-12 group">
-                        // Timeline Dot
-                        <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-zinc-800 border border-zinc-950 group-hover:bg-orange-500 group-hover:shadow-[0_0_10px_rgba(249,115,22,0.6)] transition-all duration-300"></div>
+                        <span node_ref=dots[index] class="execution-timeline-dot" class:is-lit=move || index < lit_dots.get() aria-hidden="true"></span>
 
                         // Content Card
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">

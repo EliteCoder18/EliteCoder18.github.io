@@ -129,3 +129,45 @@
 .physics-block:nth-child(even):hover { --r-x: 50px; --r-y: -40px; }
 .physics-block:nth-child(3n):hover { --r-x: 0px; --r-y: -80px; }
 }
+
+.execution-rail-fill {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: linear-gradient(#c2410c, #f97316 75%, #ffba75);
+  box-shadow: 0 0 8px #f97316a6;
+  transform: scaleY(var(--timeline-progress, 0));
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.execution-timeline-dot {
+  position: absolute;
+  top: 0.5rem;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #09090b;
+  border-radius: 50%;
+  background: #27272a;
+  transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.execution-timeline-dot.is-lit {
+  background: #fb923c;
+  box-shadow: 0 0 0 3px #f9731633, 0 0 12px #f97316bf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .execution-rail-fill {
+    transform: none;
+    opacity: 0.55;
+  }
+
+  .execution-timeline-dot,
+  .execution-timeline-dot.is-lit {
+    background: #f97316;
+    box-shadow: none;
+    transition: none;
+  }
+}
