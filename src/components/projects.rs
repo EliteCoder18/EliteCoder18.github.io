@@ -1,5 +1,5 @@
 use crate::components::project_card::ProjectCard;
-use crate::models::{Category, Project};
+use crate::models::{Category, Project, ProjectIllustration};
 use leptos::prelude::*;
 
 const PROJECTS: &[Project] = &[
@@ -9,6 +9,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Bitcoin,
         tech_stack: &["TypeScript", "React", "bitcoinjs-lib", "PSBT"],
         note: Some("Testnet prototype"),
+        illustration: Some(ProjectIllustration::PaymentReview),
         repository: Some("https://github.com/EliteCoder18/Awaaz"),
     },
     Project {
@@ -17,6 +18,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Bitcoin,
         tech_stack: &["Rust", "Cashu", "Fedimint", "SwiftUI", "Slint"],
         note: Some("1st prize · Most Useful App"),
+        illustration: Some(ProjectIllustration::HardwareApproval),
         repository: Some("https://github.com/MrImmortal09/prime-fedimint-signer"),
     },
     Project {
@@ -25,6 +27,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Apps,
         tech_stack: &["TypeScript", "Solidity", "Next.js", "Creditcoin"],
         note: Some("Testnet prototype"),
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/trustfutures"),
     },
     Project {
@@ -33,6 +36,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Bitcoin,
         tech_stack: &["Rust", "Tokio", "Crossterm", "WebSockets"],
         note: None,
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/mempool-galaxy"),
     },
     Project {
@@ -41,6 +45,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Bitcoin,
         tech_stack: &["Rust", "Bitcoin", "Chain analysis"],
         note: None,
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/Sherlock"),
     },
     Project {
@@ -49,6 +54,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Bitcoin,
         tech_stack: &["Rust", "Bitcoin", "PSBT"],
         note: Some("1st prize · Bitcoin Developer Challenge"),
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/Coin-Smith"),
     },
     Project {
@@ -57,6 +63,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Bitcoin,
         tech_stack: &["Rust", "Bitcoin", "CLI"],
         note: None,
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/Chain-Lens"),
     },
     Project {
@@ -65,6 +72,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Apps,
         tech_stack: &["JavaScript", "CSS", "Python"],
         note: None,
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/LearnXtrade"),
     },
     Project {
@@ -73,6 +81,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Security,
         tech_stack: &["Python", "IPFS", "Blockchain"],
         note: None,
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/EncryptedLogStorage"),
     },
     Project {
@@ -81,6 +90,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Apps,
         tech_stack: &["JavaScript", "Rust"],
         note: Some("1st prize · Surreal BlockseBlock"),
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/Proofnest"),
     },
     Project {
@@ -89,6 +99,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Apps,
         tech_stack: &["JavaScript", "Go", "MySQL"],
         note: None,
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/Hostel-Hustle"),
     },
     Project {
@@ -97,6 +108,7 @@ const PROJECTS: &[Project] = &[
         category: Category::Learning,
         tech_stack: &["Rust"],
         note: None,
+        illustration: None,
         repository: Some("https://github.com/EliteCoder18/journey-to-rustacean"),
     },
 ];
@@ -113,20 +125,22 @@ pub fn Projects() -> impl IntoView {
     };
 
     view! {
-        <section id="projects" aria-labelledby="projects-title" class="max-w-6xl mx-auto px-6 py-24">
-            <div class="flex items-center gap-4 mb-8">
-                <div class="h-px bg-zinc-800 flex-1"></div>
-                <h2 id="projects-title" class="text-xl sm:text-2xl font-bold text-orange-500 uppercase tracking-widest">"// Mined_Blocks"</h2>
-                <div class="h-px bg-zinc-800 flex-1"></div>
-            </div>
+        <section id="projects" aria-labelledby="projects-title" class="section-shell content-section">
+            <header class="section-heading">
+                <div>
+                    <p class="eyebrow">"Portfolio"</p>
+                    <h2 id="projects-title" class="section-title">"Selected work"</h2>
+                </div>
+                <p class="section-copy">"Wallet prototypes, Bitcoin tooling, and experiments in privacy and verification."</p>
+            </header>
 
-            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-8">
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            <div class="section-controls">
+                <div class="filter-bar" role="group" aria-label="Filter projects">
                     {std::iter::once(None).chain(Category::ALL.map(Some)).map(|filter| {
                         view! {
                             <button
                                 type="button"
-                                class="project-filter min-h-11 px-3 border border-zinc-700 bg-zinc-950 text-sm text-zinc-300 transition-colors rounded-sm"
+                                class="filter-button"
                                 aria-controls="project-grid"
                                 aria-pressed=move || if selected.get() == filter { "true" } else { "false" }
                                 on:click=move |_| set_selected.set(filter)
@@ -137,12 +151,12 @@ pub fn Projects() -> impl IntoView {
                     }).collect_view()}
                 </div>
 
-                <p class="text-xs text-zinc-400" role="status">
+                <p class="result-count" role="status">
                     {move || format!("Showing {} of {} projects", visible_projects().count(), PROJECTS.len())}
                 </p>
             </div>
 
-            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div id="project-grid" class="project-grid">
                 <For
                     each=visible_projects
                     key=|project| project.title

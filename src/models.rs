@@ -20,11 +20,18 @@ impl Category {
 }
 
 #[derive(Clone, Copy)]
+pub enum ProjectIllustration {
+    PaymentReview,
+    HardwareApproval,
+}
+
+#[derive(Clone, Copy)]
 pub struct Project {
     pub title: &'static str,
     pub description: &'static str,
     pub category: Category,
     pub tech_stack: &'static [&'static str],
     pub note: Option<&'static str>,
+    pub illustration: Option<ProjectIllustration>,
     pub repository: Option<&'static str>,
 }
