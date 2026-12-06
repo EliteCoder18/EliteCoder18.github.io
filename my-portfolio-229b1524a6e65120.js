@@ -208,16 +208,16 @@ if (!('encodeInto' in cachedTextEncoder)) {
 
 let WASM_VECTOR_LEN = 0;
 
-function wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke______(arg0, arg1) {
-    wasm.wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke______(arg0, arg1);
+function wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___web_sys_f861a4d8b1424495___features__gen_KeyboardEvent__KeyboardEvent_____(arg0, arg1, arg2) {
+    wasm.wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___web_sys_f861a4d8b1424495___features__gen_KeyboardEvent__KeyboardEvent_____(arg0, arg1, arg2);
 }
 
 function wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___wasm_bindgen_ba09ccd142606f38___JsValue_____(arg0, arg1, arg2) {
     wasm.wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___wasm_bindgen_ba09ccd142606f38___JsValue_____(arg0, arg1, arg2);
 }
 
-function wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___web_sys_f861a4d8b1424495___features__gen_KeyboardEvent__KeyboardEvent_____(arg0, arg1, arg2) {
-    wasm.wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___web_sys_f861a4d8b1424495___features__gen_KeyboardEvent__KeyboardEvent_____(arg0, arg1, arg2);
+function wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke______(arg0, arg1) {
+    wasm.wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke______(arg0, arg1);
 }
 
 function wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___web_sys_f861a4d8b1424495___features__gen_Event__Event_____(arg0, arg1, arg2) {
