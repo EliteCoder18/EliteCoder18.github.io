@@ -29,7 +29,7 @@ const ROLES: &[Role] = &[
         title: "Marketing Head",
         context: "Saturnalia TIET",
         description: Some(
-            "Led corporate partnerships and secured ₹4 lakh in cash sponsorship and a ₹17 lakh in-kind partnership.",
+            "Promoted from Core Member (Sep – Nov 2025) to Marketing Head in 2026. Led corporate partnerships and secured ₹4 lakh in cash sponsorship and a ₹17 lakh in-kind partnership.",
         ),
     },
     Role {
@@ -39,12 +39,6 @@ const ROLES: &[Role] = &[
         description: Some(
             "Guided more than 4,000 first-year students, helped organize more than 25 events, and led sponsorship efforts.",
         ),
-    },
-    Role {
-        date: "Sep – Nov 2025",
-        title: "Core Member",
-        context: "Saturnalia TIET",
-        description: None,
     },
     Role {
         date: "Jan – Feb 2025",
