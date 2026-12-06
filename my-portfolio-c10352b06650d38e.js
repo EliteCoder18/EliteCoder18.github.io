@@ -900,8 +900,8 @@ function __wbg_get_imports() {
         const ret = makeMutClosure(arg0, arg1, wasm.wasm_bindgen_ba09ccd142606f38___closure__destroy___dyn_core_6a51abefd5362b2___ops__function__FnMut__web_sys_f861a4d8b1424495___features__gen_Event__Event____Output_______, wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke______);
         return ret;
     };
-    imports.wbg.__wbindgen_cast_a19f94649cdb86ec = function(arg0, arg1) {
-        // Cast intrinsic for `Closure(Closure { dtor_idx: 155, function: Function { arguments: [NamedExternref("KeyboardEvent")], shim_idx: 156, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+    imports.wbg.__wbindgen_cast_c68174ae5d43496f = function(arg0, arg1) {
+        // Cast intrinsic for `Closure(Closure { dtor_idx: 121, function: Function { arguments: [NamedExternref("KeyboardEvent")], shim_idx: 122, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
         const ret = makeMutClosure(arg0, arg1, wasm.wasm_bindgen_ba09ccd142606f38___closure__destroy___dyn_core_6a51abefd5362b2___ops__function__FnMut__web_sys_f861a4d8b1424495___features__gen_KeyboardEvent__KeyboardEvent____Output_______, wasm_bindgen_ba09ccd142606f38___convert__closures_____invoke___web_sys_f861a4d8b1424495___features__gen_KeyboardEvent__KeyboardEvent_____);
         return ret;
     };
