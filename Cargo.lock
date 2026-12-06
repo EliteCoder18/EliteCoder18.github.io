@@ -1067,9 +1067,12 @@ name = "my-portfolio"
 version = "0.1.0"
 dependencies = [
  "console_error_panic_hook",
+ "gloo-net",
  "leptos",
  "reqwest",
  "serde",
+ "wasm-bindgen",
+ "web-sys",
 ]
 
 [[package]]
