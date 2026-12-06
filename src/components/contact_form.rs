@@ -1,9 +1,9 @@
 use leptos::ev::SubmitEvent;
 use leptos::prelude::*;
-use leptos::task::spawn_local; // Needed for async
-use serde::{Deserialize, Serialize}; // Needed for data handling
+use leptos::task::spawn_local;
+use serde::Serialize;
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Serialize)]
 pub struct ContactForm {
     name: String,
     email: String,
@@ -38,7 +38,7 @@ pub fn Contact() -> impl IntoView {
             let res = client
                 .post("https://formspree.io/f/mvzoepgp")
                 .header("Accept", "application/json")
-                .form(&payload) // Using .form() for best compatibility
+                .form(&payload)
                 .send()
                 .await;
 
@@ -69,28 +69,18 @@ pub fn Contact() -> impl IntoView {
     };
 
     view! {
-        <section class="w-full max-w-4xl mx-auto px-4 py-20 relative z-10" id="contact">
-
-            <div class="mb-12 text-center">
-                <h2 class="text-4xl md:text-5xl font-bold text-zinc-100 mb-4 tracking-tight">
-                    "Get In Touch"
-                </h2>
-                <div class="h-1 w-24 bg-orange-500 mx-auto rounded-full"></div>
-                <p class="mt-4 text-zinc-400 text-lg max-w-lg mx-auto">
-                    "Have a project in mind or want to discuss modern web tech? Drop me a message below."
-                </p>
-            </div>
+        <div class="w-full max-w-4xl mx-auto relative">
 
             <div class="relative group">
                 // Background Glow Effect
                 <div class="absolute -inset-1 bg-gradient-to-r from-orange-500/20 to-zinc-600/20 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
 
-                <div class="relative bg-zinc-900 border border-zinc-800 rounded-xl p-8 md:p-12 shadow-2xl">
+                <div class="relative bg-zinc-900 border border-zinc-800 rounded-xl p-5 sm:p-8 md:p-12 shadow-2xl">
 
                     // SUCCESS MESSAGE OVERLAY
                     {move || if status.get() == "success" {
                         view! {
-                            <div class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-zinc-900/95 backdrop-blur-sm rounded-xl animate-fade-in">
+                            <div role="status" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-zinc-900/95 backdrop-blur-sm rounded-xl">
                                 <div class="text-green-500 text-6xl mb-4">"✓"</div>
                                 <h3 class="text-2xl font-bold text-white mb-2">"Message Sent!"</h3>
                                 <p class="text-zinc-400">"I'll get back to you soon."</p>
@@ -105,9 +95,11 @@ pub fn Contact() -> impl IntoView {
 
                             // Name Input
                             <div class="space-y-2">
-                                <label class="text-sm font-semibold text-zinc-300 ml-1">"Name"</label>
+                                <label for="contact-name" class="text-sm font-semibold text-zinc-300 ml-1">"Name"</label>
                                 <input
+                                    id="contact-name"
                                     type="text"
+                                    autocomplete="name"
                                     required
                                     placeholder="Your Name"
                                     class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-3 text-zinc-100 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all outline-none"
@@ -119,9 +111,11 @@ pub fn Contact() -> impl IntoView {
 
                             // Email Input
                             <div class="space-y-2">
-                                <label class="text-sm font-semibold text-zinc-300 ml-1">"Email Address"</label>
+                                <label for="contact-email" class="text-sm font-semibold text-zinc-300 ml-1">"Email Address"</label>
                                 <input
+                                    id="contact-email"
                                     type="email"
+                                    autocomplete="email"
                                     required
                                     placeholder="you@example.com"
                                     class="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg px-4 py-3 text-zinc-100 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all outline-none"
@@ -134,8 +128,9 @@ pub fn Contact() -> impl IntoView {
 
                         // Message Input
                         <div class="space-y-2">
-                            <label class="text-sm font-semibold text-zinc-300 ml-1">"Message"</label>
+                            <label for="contact-message" class="text-sm font-semibold text-zinc-300 ml-1">"Message"</label>
                             <textarea
+                                id="contact-message"
                                 required
                                 rows="5"
                                 placeholder="How can I help you?"
@@ -163,13 +158,13 @@ pub fn Contact() -> impl IntoView {
 
                         // Error Text
                         {move || if status.get() == "error" {
-                            view! { <p class="text-red-500 text-sm text-right">"Something went wrong. Please check your connection."</p> }.into_any()
+                            view! { <p role="alert" class="text-red-400 text-sm text-right">"Something went wrong. Please check your connection."</p> }.into_any()
                         } else {
                             view! { <span/> }.into_any()
                         }}
                     </form>
                 </div>
             </div>
-        </section>
+        </div>
     }
 }

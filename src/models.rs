@@ -1,10 +1,30 @@
-// src/models.rs
-//Data structures (Structs)
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Category {
+    Bitcoin,
+    Apps,
+    Security,
+    Learning,
+}
+
+impl Category {
+    pub const ALL: [Self; 4] = [Self::Bitcoin, Self::Apps, Self::Security, Self::Learning];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Bitcoin => "Bitcoin",
+            Self::Apps => "Apps",
+            Self::Security => "Security",
+            Self::Learning => "Learning",
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
 pub struct Project {
-    pub id: usize,
-    pub title: String,
-    pub description: String,
-    pub tech_stack: Vec<String>,
-    pub link: String,
+    pub title: &'static str,
+    pub description: &'static str,
+    pub category: Category,
+    pub tech_stack: &'static [&'static str],
+    pub note: Option<&'static str>,
+    pub repository: Option<&'static str>,
 }

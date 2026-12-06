@@ -1,297 +1,45 @@
-use leptos::leptos_dom::helpers::set_timeout;
 use leptos::prelude::*;
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::time::Duration;
-
-#[derive(Clone)]
-struct CodeToken {
-    text: &'static str,
-    class: &'static str,
-}
 
 #[component]
 pub fn MiningHero() -> impl IntoView {
-    // 1. DEFINE TOKENS
-    let tokens = vec![
-        CodeToken {
-            text: "struct",
-            class: "text-purple-400",
-        },
-        CodeToken {
-            text: " ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "Developer",
-            class: "text-yellow-300",
-        },
-        CodeToken {
-            text: " {",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\n  ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "name",
-            class: "text-blue-400",
-        },
-        CodeToken {
-            text: ": ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\"Rishit\"",
-            class: "text-green-400",
-        },
-        CodeToken {
-            text: ",",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\n  ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "role",
-            class: "text-blue-400",
-        },
-        CodeToken {
-            text: ": ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\"Full Stack Engineer\"",
-            class: "text-green-400",
-        },
-        CodeToken {
-            text: ",",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\n  ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "stack",
-            class: "text-blue-400",
-        },
-        CodeToken {
-            text: ": ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "vec!",
-            class: "text-purple-400",
-        },
-        CodeToken {
-            text: "[",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\"Rust\"",
-            class: "text-green-400",
-        },
-        CodeToken {
-            text: ", ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\"Wasm\"",
-            class: "text-green-400",
-        },
-        CodeToken {
-            text: "],",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\n",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "}",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\n",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "fn",
-            class: "text-purple-400",
-        },
-        CodeToken {
-            text: " ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "main",
-            class: "text-yellow-300",
-        },
-        CodeToken {
-            text: "() {",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "\n  ",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "contact_me();",
-            class: "text-zinc-100",
-        },
-        CodeToken {
-            text: "\n",
-            class: "text-zinc-300",
-        },
-        CodeToken {
-            text: "}",
-            class: "text-zinc-300",
-        },
-    ];
-
-    let total_chars: usize = tokens.iter().map(|t| t.text.len()).sum();
-    let (char_count, set_char_count) = signal(0);
-
-    // 2. RECURSIVE TYPING LOGIC
-    Effect::new(move |_| {
-        let counter = Rc::new(RefCell::new(0));
-        let max_chars = total_chars;
-
-        let loop_fn: Rc<RefCell<Option<Box<dyn Fn()>>>> = Rc::new(RefCell::new(None));
-        let loop_fn_clone = loop_fn.clone();
-
-        *loop_fn_clone.borrow_mut() = Some(Box::new(move || {
-            let current = *counter.borrow();
-
-            if current < max_chars {
-                set_char_count.set(current + 1);
-                *counter.borrow_mut() += 1;
-
-                let next = loop_fn.clone();
-                set_timeout(
-                    move || {
-                        if let Some(f) = next.borrow().as_ref() {
-                            f();
-                        }
-                    },
-                    Duration::from_millis(30),
-                );
-            }
-        }));
-
-        if let Some(f) = loop_fn_clone.borrow().as_ref() {
-            f();
-        }
-    });
-
     view! {
-            <section class="w-full max-w-5xl mx-auto px-4 pt-32 pb-12 flex flex-col items-center justify-center min-h-[60vh]">
-
-                // --- ADDED: Custom Blink Animation ---
-                <style>
-                    "@keyframes cursor-blink {
-                    0%, 100% { opacity: 1; }
-                    50% { opacity: 0; }
-                }
-                .animate-cursor-blink {
-                    animation: cursor-blink 1s step-end infinite;
-                }"
-                </style>
-
-                <div class="text-center mb-10 z-10">
-                // 1. NAME (The Main Headline)
-                <h1 class="text-5xl md:text-7xl font-bold text-zinc-100 tracking-tight mb-4">
+        <div class="relative w-full max-w-5xl mx-auto px-0 sm:px-4">
+            <header class="text-center mb-10">
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold text-zinc-100 tracking-tight mb-4">
                     "Hello, I'm "
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">
-                        "Rishit"
-                    </span>
+                    <span class="whitespace-nowrap text-orange-400">"Rishit Modi"</span>
                 </h1>
+                <p class="text-lg sm:text-2xl font-bold text-zinc-200">
+                    "Bitcoin open-source developer"
+                </p>
+                <p class="mx-auto mt-3 max-w-xl text-sm text-zinc-300 leading-relaxed">
+                    "Building Bitcoin infrastructure in Rust. Bitshala Fellow and Summer of Bitcoin ’26 mentee at Bitcoin Dev Kit."
+                </p>
+            </header>
 
-                // 2. TAGLINE (The "Logic. Systems. Magic." goes here)
-                <h3 class="text-2xl md:text-3xl font-bold text-zinc-300 mt-4">
-                    "Logic. Systems. "
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-500">
-                        "Magic."
-                    </span>
-                </h3>
-
-                // 3. SUBTEXT (Optional: Keep the 'Rust' line small below if you want)
-                <p class="text-sm text-zinc-500 mt-3 font-mono tracking-wide">
-        "It all started with a Hello World."
-    </p>
-            </div>
-
-                <div class="w-full max-w-3xl relative group z-10">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl blur-xl opacity-30 group-hover:opacity-50 transition duration-1000"></div>
-
-                    <div class="relative bg-[#1e1e1e] rounded-xl shadow-2xl overflow-hidden border border-zinc-800">
-
-                        <div class="bg-[#252526] px-4 py-3 flex items-center justify-between border-b border-[#333]">
-                            <div class="flex items-center gap-2">
-                                <div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
-                                <div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
-                                <div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
-                            </div>
-                            <div class="text-xs text-zinc-500 font-mono flex items-center gap-2">
-                                 <span class="text-blue-400">"⚡"</span> "main.rs"
-                            </div>
-                            <div class="w-10"></div>
-                        </div>
-
-                        // Code Content
-                        <div class="p-6 md:p-8 font-mono text-sm md:text-base leading-relaxed overflow-x-auto bg-[#1e1e1e] min-h-[300px] whitespace-pre-wrap">
-                            {
-                                let mut current_idx = 0;
-                                tokens.into_iter().map(|token| {
-                                    let token_len = token.text.len();
-                                    let start = current_idx;
-                                    let end = start + token_len;
-                                    current_idx = end;
-
-                                    move || {
-                                        let count = char_count.get();
-                                        if count <= start {
-                                            view! { <span class={token.class}></span> }.into_any()
-                                        } else if count >= end {
-                                            view! { <span class={token.class}>{token.text}</span> }.into_any()
-                                        } else {
-                                            let slice_len = count - start;
-                                            let slice = &token.text[0..slice_len];
-                                            view! {
-                                                <span class={token.class}>
-                                                    {slice}
-                                                    <span class="inline-block w-2 h-4 bg-orange-500 animate-cursor-blink align-middle ml-0.5"></span>
-                                                </span>
-                                            }.into_any()
-                                        }
-                                    }
-                                }).collect::<Vec<_>>()
-                            }
-
-                            {move || {
-                                if char_count.get() >= total_chars {
-                                    view! { <span class="inline-block w-2 h-4 bg-orange-500 animate-cursor-blink align-middle ml-0.5"></span> }.into_any()
-                                } else {
-                                    view! { <span class="hidden"></span> }.into_any()
-                                }
-                            }}
-                        </div>
-
-                        <div class="bg-[#007acc] text-white px-3 py-1 text-xs flex justify-between items-center font-sans">
-                            <div class="flex gap-4">
-                                <span>"master*"</span>
-                                <span>"0 errors"</span>
-                            </div>
-                            <div class="flex gap-4">
-                                <span>"Ln 15, Col 1"</span>
-                                <span>"Rust"</span>
-                            </div>
-                        </div>
+            <div class="relative max-w-2xl mx-auto rounded-xl shadow-2xl overflow-hidden border border-zinc-700 bg-zinc-900">
+                <div class="bg-zinc-800 px-4 py-3 flex items-center justify-between border-b border-zinc-700">
+                    <div aria-hidden="true" class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-300"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-400"></span>
                     </div>
+                    <span class="text-xs text-zinc-300">"profile.rs"</span>
                 </div>
-            </section>
-        }
+
+                <pre class="p-5 sm:p-8 whitespace-pre-wrap break-words text-xs sm:text-base leading-relaxed text-zinc-200"><code>
+                    <span class="text-purple-300">"const "</span><span class="text-amber-200">"PROFILE"</span>": Developer = Developer {\n"
+                    "    name: "<span class="text-green-300">"\"Rishit Modi\""</span>",\n"
+                    "    stack: &["<span class="text-green-300">"\"Rust\", \"Bitcoin\", \"Wasm\""</span>"],\n"
+                    "    focus: "<span class="text-green-300">"\"wallet infrastructure\""</span>",\n"
+                    "};"<span aria-hidden="true" class="cursor-mine"></span>
+                </code></pre>
+
+                <div class="border-t border-zinc-700 bg-zinc-950 px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs sm:text-sm">
+                    <a href="#projects" class="text-orange-300 hover:text-white underline underline-offset-4">"Explore projects"</a>
+                    <a href="/resume.pdf" class="text-zinc-200 hover:text-white underline underline-offset-4">"Open résumé (PDF)"</a>
+                </div>
+            </div>
+        </div>
+    }
 }

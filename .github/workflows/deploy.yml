@@ -21,9 +21,11 @@ jobs:
 
       - name: Install Trunk
         uses: jetli/trunk-action@v0.5.0
+        with:
+          version: v0.21.14
 
       - name: Build with Trunk
-        run: trunk build --release --public-url /
+        run: trunk build --release --locked --public-url /
 
       - name: Post-Build Fixes
         run: |

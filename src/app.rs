@@ -1,54 +1,39 @@
 use leptos::prelude::*;
 
-use crate::components::console_guard::ConsoleGuard;
-use crate::components::navbar::Navbar;
-
 use crate::components::block_pit::BlockPit;
 use crate::components::contact_form::Contact;
 use crate::components::experience::Experience;
 use crate::components::footer::Footer;
 use crate::components::mining_hero::MiningHero;
+use crate::components::navbar::Navbar;
 use crate::components::projects::Projects;
+
 #[component]
 pub fn App() -> impl IntoView {
     view! {
-        <ConsoleGuard />
         <div class="bg-mine-depths min-h-screen text-zinc-200 font-mono selection:bg-orange-500 selection:text-black">
+            <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:top-3 focus:left-3 focus:px-4 focus:py-2 focus:bg-zinc-950">
+                "Skip to content"
+            </a>
             <Navbar />
 
-            // --- HERO SECTION ---
-            <section id="home" class="relative pt-24 pb-20 px-6 min-h-[90vh] flex flex-col items-center justify-center">
-                // Background Grid
-                <div class="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
+            <main>
+                <section id="home" tabindex="-1" class="hero-section relative pt-28 sm:pt-36 pb-16 px-5 sm:px-6 min-h-[85vh] flex items-center justify-center">
+                    <MiningHero />
+                </section>
 
-                // Headline
-                <div class="text-center relative z-10 mb-2">
-                 <p class="text-sm font-mono text-orange-500 tracking-widest uppercase">
-                        "// SYSTEM_ARCHITECTURE_V1"
-                </p>
-                </div>
+                <Projects />
+                <Experience />
 
-                <MiningHero />
+                <section id="contact" aria-labelledby="contact-title" class="py-24 px-6 border-t border-orange-500/20 bg-zinc-900/40">
+                    <h2 id="contact-title" class="max-w-xl mx-auto text-center mb-10 text-xl sm:text-2xl font-bold text-white uppercase tracking-widest">
+                        "// Broadcast_Tx"
+                    </h2>
+                    <Contact />
+                </section>
 
-            </section>
-
-            // --- PROJECTS ---
-            <Projects />
-            // experience
-            <Experience/>
-
-            // --- CONTACT ---
-            <section id="contact" class="py-24 px-6 relative">
-                 <div class="absolute inset-0 bg-zinc-900 skew-y-3 transform origin-bottom-left -z-10 border-t border-orange-500/20"></div>
-                 <div class="max-w-xl mx-auto text-center mb-10">
-                    <h2 class="text-2xl font-bold text-white uppercase tracking-widest">"// Broadcast_Tx"</h2>
-                 </div>
-                 <Contact />
-            </section>
-
-            // --- NEW BLOCK PIT ---
-            <BlockPit />
-
+                <BlockPit />
+            </main>
             <Footer />
         </div>
     }

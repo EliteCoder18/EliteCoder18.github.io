@@ -1,81 +1,152 @@
 use crate::components::project_card::ProjectCard;
-use crate::models::Project;
+use crate::models::{Category, Project};
 use leptos::prelude::*;
+
+const PROJECTS: &[Project] = &[
+    Project {
+        title: "Awaaz",
+        description: "A Hindi and English Bitcoin payment-review prototype. It compares a confirmed payment intent against an unsigned PSBT and explains discrepancies locally before signing.",
+        category: Category::Bitcoin,
+        tech_stack: &["TypeScript", "React", "bitcoinjs-lib", "PSBT"],
+        note: Some("Testnet prototype"),
+        repository: Some("https://github.com/EliteCoder18/Awaaz"),
+    },
+    Project {
+        title: "Ecash Prime",
+        description: "Co-developed an ecash wallet prototype for Foundation Passport Prime, using animated QR codes to pass requests to the hardware device for on-device approval.",
+        category: Category::Bitcoin,
+        tech_stack: &["Rust", "Cashu", "Fedimint", "SwiftUI", "Slint"],
+        note: Some("1st prize · Most Useful App"),
+        repository: Some("https://github.com/MrImmortal09/prime-fedimint-signer"),
+    },
+    Project {
+        title: "TrustFutures",
+        description: "A testnet market for performance bonds on ERC-8004 agent tasks. Proofs connect Sepolia task outcomes to policy settlement on Creditcoin.",
+        category: Category::Apps,
+        tech_stack: &["TypeScript", "Solidity", "Next.js", "Creditcoin"],
+        note: Some("Testnet prototype"),
+        repository: Some("https://github.com/EliteCoder18/trustfutures"),
+    },
+    Project {
+        title: "Mempool Galaxy",
+        description: "A terminal visualization that turns incoming Bitcoin mempool transactions into moving particles. A Rust workspace separates the WebSocket feed, simulation and renderer.",
+        category: Category::Bitcoin,
+        tech_stack: &["Rust", "Tokio", "Crossterm", "WebSockets"],
+        note: None,
+        repository: Some("https://github.com/EliteCoder18/mempool-galaxy"),
+    },
+    Project {
+        title: "Sherlock",
+        description: "A Rust Bitcoin analytics engine with nine transaction heuristics, including CoinJoin, change detection and common-input ownership, with confidence scores and documented limits.",
+        category: Category::Bitcoin,
+        tech_stack: &["Rust", "Bitcoin", "Chain analysis"],
+        note: None,
+        repository: Some("https://github.com/EliteCoder18/Sherlock"),
+    },
+    Project {
+        title: "Coin-Smith",
+        description: "A Bitcoin transaction builder with UTXO selection, virtual-byte fee estimates and PSBT generation across four script types. Fixtures cover RBF and locktime.",
+        category: Category::Bitcoin,
+        tech_stack: &["Rust", "Bitcoin", "PSBT"],
+        note: Some("1st prize · Bitcoin Developer Challenge"),
+        repository: Some("https://github.com/EliteCoder18/Coin-Smith"),
+    },
+    Project {
+        title: "Chain-Lens",
+        description: "A Rust toolkit with CLI and web interfaces for parsing, validating and inspecting raw Bitcoin blocks and transactions.",
+        category: Category::Bitcoin,
+        tech_stack: &["Rust", "Bitcoin", "CLI"],
+        note: None,
+        repository: Some("https://github.com/EliteCoder18/Chain-Lens"),
+    },
+    Project {
+        title: "LearnXTrade",
+        description: "A peer-learning platform for exchanging skills through structured lessons, practical challenges and collaboration.",
+        category: Category::Apps,
+        tech_stack: &["JavaScript", "CSS", "Python"],
+        note: None,
+        repository: Some("https://github.com/EliteCoder18/LearnXtrade"),
+    },
+    Project {
+        title: "Encrypted Log Storage",
+        description: "A pipeline that encrypts system logs, backs them up to IPFS and anchors content hashes on-chain for tamper-evident, off-host archival.",
+        category: Category::Security,
+        tech_stack: &["Python", "IPFS", "Blockchain"],
+        note: None,
+        repository: Some("https://github.com/EliteCoder18/EncryptedLogStorage"),
+    },
+    Project {
+        title: "ProofNest",
+        description: "A blockchain-based platform for registering digital content and verifying its authenticity.",
+        category: Category::Apps,
+        tech_stack: &["JavaScript", "Rust"],
+        note: Some("1st prize · Surreal BlockseBlock"),
+        repository: Some("https://github.com/EliteCoder18/Proofnest"),
+    },
+    Project {
+        title: "Hostel Hustle",
+        description: "A campus marketplace for students to list, find, sell and exchange items across hostels.",
+        category: Category::Apps,
+        tech_stack: &["JavaScript", "Go", "MySQL"],
+        note: None,
+        repository: Some("https://github.com/EliteCoder18/Hostel-Hustle"),
+    },
+    Project {
+        title: "Journey to Rustacean",
+        description: "A hands-on Rust learning journal with exercises, experiments and small projects.",
+        category: Category::Learning,
+        tech_stack: &["Rust"],
+        note: None,
+        repository: Some("https://github.com/EliteCoder18/journey-to-rustacean"),
+    },
+];
 
 #[component]
 pub fn Projects() -> impl IntoView {
-    let projects = vec![
-        Project {
-            id: 1,
-            title: "Chain-Lens".into(),
-            description: "A high-performance Bitcoin blockchain analysis tool built in Rust. Chain Lens provides both CLI and web-based interfaces for parsing, validating, and analyzing Bitcoin transactions and blocks with detailed cryptographic insights.".into(),
-            tech_stack: vec!["Rust".into(),"Shell".into()],
-            link: "https://github.com/EliteCoder18/Chain-Lens".into(),
-              },
-        Project {
-            id: 2,
-            title: "CoinSmith".into(),
-            description: "A robust Bitcoin transaction builder written in Rust that handles UTXO selection, fee calculation, and PSBT generation with support for multiple script types and advanced features like RBF and locktime.".into(),
-            tech_stack: vec!["Rust".into(), "Shell".into()],
-            link: "https://github.com/EliteCoder18/Coin-Smith".into(), // Update this specific repo link
-        },
-        Project {
-            id: 3,
-            title: "Sherlock".into(),
-            description: "A powerful, modular Bitcoin blockchain analysis tool that applies sophisticated chain-analysis heuristics to detect transaction patterns and wallet behavior.".into(),
-            tech_stack: vec!["Rust".into(),"Shell".into()],
-            link: "https://github.com/EliteCoder18/Sherlock".into(), // Update this specific repo link
-        },
-        Project {
-            id: 4,
-            title: "LearnXTrade".into(),
-            description: "An interactive platform facilitating community-driven skill exchange through practical lessons, challenges, and peer collaboration.".into(),
-            tech_stack: vec!["JavaScript".into(), "CSS".into(), "Python".into(), "Shell".into()],
-            link: "https://github.com/EliteCoder18/LearnXtrade".into(), // Update this specific repo link
-        },
-        Project {
-            id: 5,
-            title: "Encryted Log Storage".into(),
-            description: "Secure Python pipeline for immutable log archival that encrypts system logs into PDFs, creates decentralized backups via IPFS, and anchors verifiable proofs on the blockchain.".into(),
-            tech_stack: vec!["Python".into()],
-            link: "https://github.com/EliteCoder18/EncryptedLogStorage".into(),
-        },
-        Project {
-            id: 6,
-            title: "Proofnest".into(),
-            description: "A secure, blockchain-powered platform designed to help creators, professionals, and organizations register and verify digital content with authenticity and trust.".into(),
-            tech_stack: vec!["JavaScript".into(), "Rust".into()],
-            link: "https://github.com/EliteCoder18/Proofnest".into(),
-        },
-        Project {
-            id: 7,
-            title: "HostelHustle".into(),
-            description: "Management platform for 4000+ students & 26+ events. Streamlined scheduling and resource allocation for TIET's largest fest.".into(),
-            tech_stack: vec!["JavaScript".into(), "Go".into(), "MySQL".into()],
-            link: "https://github.com/EliteCoder18/Hostel-Hustle".into(),
-        },
-        Project {
-            id: 8,
-            title: "Journey To Rustacean".into(),
-            description: "A hands-on archive documenting my evolution into a Rustacean through daily commits, practical experiments, and progressive projects.".into(),
-            tech_stack: vec!["Rust".into()],
-            link: "https://github.com/EliteCoder18/journey-to-rustacean".into(),
-        },
-    ];
+    let (selected, set_selected) = signal(None::<Category>);
+    let visible_projects = move || {
+        let category = selected.get();
+        PROJECTS
+            .iter()
+            .copied()
+            .filter(move |project| category.is_none_or(|category| category == project.category))
+    };
 
     view! {
-        <section id="projects" class="max-w-6xl mx-auto px-6 py-24">
-            <div class="flex items-center gap-4 mb-12">
+        <section id="projects" aria-labelledby="projects-title" class="max-w-6xl mx-auto px-6 py-24">
+            <div class="flex items-center gap-4 mb-8">
                 <div class="h-px bg-zinc-800 flex-1"></div>
-                <h2 class="text-2xl font-bold text-orange-500 uppercase tracking-widest">"// Mined_Blocks"</h2>
+                <h2 id="projects-title" class="text-xl sm:text-2xl font-bold text-orange-500 uppercase tracking-widest">"// Mined_Blocks"</h2>
                 <div class="h-px bg-zinc-800 flex-1"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-8">
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+                    {std::iter::once(None).chain(Category::ALL.map(Some)).map(|filter| {
+                        view! {
+                            <button
+                                type="button"
+                                class="project-filter min-h-11 px-3 border border-zinc-700 bg-zinc-950 text-sm text-zinc-300 transition-colors rounded-sm"
+                                aria-controls="project-grid"
+                                aria-pressed=move || if selected.get() == filter { "true" } else { "false" }
+                                on:click=move |_| set_selected.set(filter)
+                            >
+                                {filter.map_or("All", Category::label)}
+                            </button>
+                        }
+                    }).collect_view()}
+                </div>
+
+                <p class="text-xs text-zinc-400" role="status">
+                    {move || format!("Showing {} of {} projects", visible_projects().count(), PROJECTS.len())}
+                </p>
+            </div>
+
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <For
-                    each=move || projects.clone()
-                    key=|p| p.id
-                    children=|p| view! { <ProjectCard project=p /> }
+                    each=visible_projects
+                    key=|project| project.title
+                    children=|project| view! { <ProjectCard project /> }
                 />
             </div>
         </section>
