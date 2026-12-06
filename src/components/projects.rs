@@ -125,7 +125,7 @@ pub fn Projects() -> impl IntoView {
     };
 
     view! {
-        <section id="projects" aria-labelledby="projects-title" class="section-shell content-section">
+        <section id="projects" data-story-chapter="2" aria-labelledby="projects-title" class="section-shell content-section">
             <header class="section-heading">
                 <div>
                     <p class="eyebrow">"Portfolio"</p>

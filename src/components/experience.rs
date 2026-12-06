@@ -202,7 +202,7 @@ pub fn Experience() -> impl IntoView {
     };
 
     view! {
-        <section id="experience" aria-labelledby="experience-title" class="section-shell content-section">
+        <section id="experience" data-story-chapter="3" aria-labelledby="experience-title" class="section-shell content-section">
             <header class="section-heading">
                 <div>
                     <p class="eyebrow">"Activity"</p>

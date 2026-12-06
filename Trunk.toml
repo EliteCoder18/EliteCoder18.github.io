@@ -1,2 +1,10 @@
 [tools]
 tailwindcss = "3.4.17"
+
+[watch]
+ignore = ["node_modules"]
+
+[[hooks]]
+stage = "post_build"
+command = "npm"
+command_arguments = ["run", "build:scene"]

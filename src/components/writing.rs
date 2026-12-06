@@ -21,7 +21,7 @@ pub fn Writing() -> impl IntoView {
     ];
 
     view! {
-        <section id="writing" aria-labelledby="writing-title" class="section-shell content-section">
+        <section id="writing" data-story-chapter="4" aria-labelledby="writing-title" class="section-shell content-section">
             <header class="section-heading">
                 <div>
                     <p class="eyebrow">"Articles and project notes"</p>

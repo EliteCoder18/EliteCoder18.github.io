@@ -1,0 +1,14 @@
+{
+  "name": "rishit-portfolio",
+  "private": true,
+  "scripts": {
+    "build:scene": "node scene/build.mjs",
+    "test": "node --test scene/timeline.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

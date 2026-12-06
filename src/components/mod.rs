@@ -5,5 +5,6 @@ pub mod hero;
 pub mod navbar;
 pub mod project_card;
 pub mod projects;
+pub mod story;
 pub mod toolkit;
 pub mod writing;
